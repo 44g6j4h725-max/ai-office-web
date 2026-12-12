@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI 비서실 — 390px 레이아웃 확인</title>
+<style>
+  body { margin: 0; padding: 16px; background: #20242b; color: #e6e9ee;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif; }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  p { font-size: 12px; color: #9aa3b0; margin: 0 0 16px; }
+  .frames { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  figure { margin: 0; }
+  figcaption { font-size: 11px; color: #9aa3b0; margin-bottom: 6px; }
+  iframe { width: 390px; height: 844px; border: 0; border-radius: 10px; background: #fff; display: block; }
+  pre { font-size: 11px; color: #b9c2cf; background: #171a1f; padding: 10px; border-radius: 8px; overflow: auto; max-height: 220px; }
+</style>
+</head>
+<body>
+<h1>AI 비서실 · 390px 모바일 레이아웃 확인</h1>
+<p>preview.html(샘플 데이터)과 index.html(로그인 게이트)을 390×844 iframe 으로 띄우고 넘침을 측정합니다.</p>
+
+<div class="frames">
+  <figure>
+    <figcaption>390 × 844 · 에이전트 채팅방</figcaption>
+    <iframe title="채팅방 미리보기" src="preview.html?tab=room"></iframe>
+  </figure>
+  <figure>
+    <figcaption>390 × 844 · 비서실 지시</figcaption>
+    <iframe title="지시 미리보기" src="preview.html?tab=office"></iframe>
+  </figure>
+  <figure>
+    <figcaption>390 × 844 · 로그인 게이트</figcaption>
+    <iframe title="로그인 화면" src="index.html"></iframe>
+  </figure>
+</div>
+
+<h1 style="margin-top:20px">측정 결과</h1>
+<pre id="report">측정 중…</pre>
+
+<script>
+  function measure() {
+    var out = [];
+    document.querySelectorAll("iframe").forEach(function (frame, index) {
+      try {
+        var doc = frame.contentDocument;
+        var win = frame.contentWindow;
+        var innerWidth = win.innerWidth;
+        var scrollWidth = doc.documentElement.scrollWidth;
+        var offenders = [];
+        var nodes = doc.body ? doc.body.querySelectorAll("*") : [];
+        for (var i = 0; i < nodes.length && offenders.length < 8; i++) {
+          var rect = nodes[i].getBoundingClientRect();
+          if (rect.width === 0 && rect.height === 0) continue;
+          if (rect.right > innerWidth + 1 || rect.left < -1) {
+            var cls = nodes[i].className ? "." + String(nodes[i].className).trim().split(/\s+/).join(".") : "";
+            offenders.push(nodes[i].tagName.toLowerCase() + cls + " [" + Math.round(rect.left) + "→" + Math.round(rect.right) + "]");
+          }
+        }
+        out.push({
+          frame: index,
+          title: doc.title,
+          innerWidth: innerWidth,
+          scrollWidth: scrollWidth,
+          overflowX: scrollWidth > innerWidth,
+          offenders: offenders
+        });
+      } catch (err) {
+        out.push({ frame: index, error: String(err) });
+      }
+    });
+    document.getElementById("report").textContent = JSON.stringify(out, null, 1);
+    window.__QA__ = out;
+    return out;
+  }
+  window.runQA = measure;
+  window.addEventListener("load", function () { setTimeout(measure, 1200); });
+</script>
+</body>
+</html>

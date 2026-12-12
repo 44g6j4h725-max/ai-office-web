@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AI 비서실 — 화면 미리보기</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .preview-flag {
+    position: fixed; left: 8px; bottom: calc(8px + var(--safe-bottom)); z-index: 90;
+    background: #191b20; color: #fff; font-size: 10.5px; padding: 4px 8px; border-radius: 8px;
+    opacity: .75; pointer-events: none;
+  }
+  .preview-switch {
+    position: fixed; right: 8px; bottom: calc(8px + var(--safe-bottom)); z-index: 90;
+    display: flex; gap: 4px;
+  }
+  .preview-switch button {
+    border: 1px solid #cfd4dc; background: rgba(255,255,255,.92); color: #4b5563;
+    font-size: 10.5px; padding: 4px 8px; border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+<div id="app-view" class="app">
+  <div class="topbar">
+    <header class="app-header">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">🏢</span>
+        <h1>AI 비서실</h1>
+      </div>
+      <div class="who">
+        <span class="email">hwchae@gmail.com</span>
+        <button class="icon-btn" type="button">로그아웃</button>
+      </div>
+    </header>
+    <nav class="tabs" role="tablist" aria-label="화면 선택">
+      <button class="tab" id="p-tab-office" type="button" role="tab" aria-selected="true">
+        <span class="tab-ico" aria-hidden="true">🗂</span> 비서실 지시
+      </button>
+      <button class="tab" id="p-tab-room" type="button" role="tab" aria-selected="false">
+        <span class="tab-ico" aria-hidden="true">💬</span> 에이전트 채팅방
+      </button>
+    </nav>
+  </div>
+
+  <section class="panel active" id="p-panel-office" role="tabpanel">
+    <div class="feed">
+      <div class="compose">
+        <div class="row" role="group" aria-label="지시 대상">
+          <span class="label">대상</span>
+          <button class="target-pill" type="button" aria-pressed="true"><span class="dot pickle" aria-hidden="true"></span> 피클 AI</button>
+          <button class="target-pill" type="button" aria-pressed="false"><span class="dot muse" aria-hidden="true"></span> 메타 뮤즈</button>
+        </div>
+        <textarea id="p-office-input" rows="2" placeholder="한 번만 물어볼 지시를 적어 주세요"></textarea>
+        <button class="send" type="button">1회 질문 보내기</button>
+        <p class="hint">답변은 25초마다 자동으로 확인해요.</p>
+      </div>
+      <div class="section-title">지시와 답변</div>
+      <div id="p-office-list"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-panel-room" role="tabpanel">
+    <div class="feed" id="p-room-feed">
+      <div class="room-tools" role="group" aria-label="화면 정리">
+        <button class="tool-btn" type="button">🧹 정리</button>
+        <button class="tool-btn" type="button" disabled>↩︎ 되돌리기</button>
+      </div>
+      <div id="p-room-list"></div>
+    </div>
+    <div class="composer">
+      <div class="status-line" id="p-room-status">
+        <span class="pulse" aria-hidden="true"></span>
+        <span id="p-room-status-text">다음 답변을 기다려요</span>
+      </div>
+      <div class="seg" role="group" aria-label="질문 방식">
+        <button type="button" id="p-mode-single" aria-pressed="false">💬 1회 질문</button>
+        <button type="button" id="p-mode-meeting" aria-pressed="true">🤝 자동 회의</button>
+      </div>
+      <div class="turn-row" id="p-turn-row" role="group" aria-label="회의 턴 수">
+        <button class="pill" type="button" data-turns="4" aria-pressed="true">4턴</button>
+        <button class="pill" type="button" data-turns="6" aria-pressed="false">6턴</button>
+        <button class="pill" type="button" data-turns="8" aria-pressed="false">8턴</button>
+      </div>
+      <div class="room-target-row" id="p-room-target-row" role="group" aria-label="답할 대상" hidden>
+        <button class="mini-target" type="button" data-target="pickle" aria-pressed="true"><span class="dot pickle" aria-hidden="true"></span> 피클 AI</button>
+        <button class="mini-target" type="button" data-target="muse" aria-pressed="false"><span class="dot muse" aria-hidden="true"></span> 메타 뮤즈</button>
+      </div>
+      <p class="guide" id="p-room-guide">메타 뮤즈부터 시작해 4턴 동안 피클 AI와 번갈아 답해요.</p>
+      <div class="input-row">
+        <textarea id="p-room-input" rows="1" placeholder="4턴 회의 주제를 적어 주세요"></textarea>
+        <button class="send-square" id="p-room-send" type="button">시작</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="preview-flag">미리보기 · 샘플 데이터</div>
+<div class="preview-switch">
+  <button type="button" id="p-show-office">지시 탭</button>
+  <button type="button" id="p-show-room">채팅방 탭</button>
+</div>
+
+<script src="ui.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>

@@ -6,6 +6,6 @@
  * 이 두 값만 채우면 됩니다. 세션 토큰은 브라우저 sessionStorage 에만 저장됩니다.
  */
 window.OFFICE_CONFIG = {
-  API_BASE: "https://YOUR-SERVICE.onrender.com",
+  API_BASE: "https://ai-office-relay-ssjw.onrender.com",
   GOOGLE_CLIENT_ID: "372679260816-th6ru27qvp6qve12mr8kmd8oj7qacf5o.apps.googleusercontent.com"
 };

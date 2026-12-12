@@ -54,19 +54,27 @@ window.OFFICE_CONFIG = {
 
 ## 3. GitHub Pages 배포
 
-```bash
-# 저장소 루트가 이 폴더라고 가정
-git init && git add . && git commit -m "AI 비서실 웹"
-git branch -M main
-git remote add origin https://github.com/<아이디>/ai-office-web.git
-git push -u origin main
+이 저장소는 **`gh-pages` 브랜치**에서 Pages 가 게시됩니다(`main` 과 내용이 같습니다).
+현재 상태: https://44g6j4h725-max.github.io/ai-office-web/ (200, built)
 
-# Pages 활성화 (main 브랜치 루트)
-gh api -X POST repos/<아이디>/ai-office-web/pages \
-  -f 'source[branch]=main' -f 'source[path]=/'
+```bash
+# 최초 배포 (이미 완료됨)
+git push -u origin main
+git push origin main:gh-pages        # gh-pages 브랜치가 있으면 Pages 가 자동 게시된다
 ```
 
-주소는 `https://<아이디>.github.io/ai-office-web/` 입니다.
+**파일을 고칠 때마다** 아래 두 줄을 실행한다(둘 중 하나만 하면 화면이 안 바뀐다):
+
+```bash
+git push origin main
+git push origin main:gh-pages
+```
+
+> Pages 설정(Settings → Pages)이 `Deploy from a branch · gh-pages · / (root)` 로 잡혀 있다.
+> API 토큰에 Pages 설정 권한이 없어 스크립트로 바꾸지 못했으니, `main` 을 원본으로 쓰고 싶으면
+> Settings → Pages 에서 Branch 를 `main` 으로 바꾸면 된다.
+
+주소는 `https://44g6j4h725-max.github.io/ai-office-web/` 입니다.
 Google Cloud Console → OAuth 클라이언트 → **승인된 JavaScript 원본**에 이 주소를 추가해야
 로그인 버튼이 동작합니다.
 

@@ -7,5 +7,5 @@
  */
 window.OFFICE_CONFIG = {
   API_BASE: "https://YOUR-SERVICE.onrender.com",
-  GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+  GOOGLE_CLIENT_ID: "372679260816-th6ru27qvp6qve12mr8kmd8oj7qacf5o.apps.googleusercontent.com"
 };

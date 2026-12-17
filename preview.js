@@ -117,23 +117,6 @@
       turn_index: 1,
       max_turns: 1,
       turns_left: 0
-    },
-    {
-      id: "itm_p7",
-      message: "회의 안건을 한 줄로 요약해 줘",
-      source: "web",
-      speaker: "me",
-      target: "gpt",
-      status: "done",
-      reply: "다음 주 출시 채널과 예산 배분을 확정하는 회의입니다.",
-      created_at: at(2),
-      replied_at: at(2),
-      acked: true,
-      meeting_id: null,
-      topic: null,
-      turn_index: 1,
-      max_turns: 1,
-      turns_left: 0
     }
   ];
 

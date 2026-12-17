@@ -2,9 +2,9 @@
 (function (global) {
   "use strict";
 
-  var LABELS = { pickle: "피클 AI", muse: "메타 뮤즈", gpt: "GPT" };
-  var AVATARS = { pickle: "🥒", muse: "🎭", gpt: "🤖" };
-  var AGENTS = ["pickle", "muse", "gpt"];
+  var LABELS = { pickle: "피클 AI", muse: "메타 뮤즈" };
+  var AVATARS = { pickle: "🥒", muse: "🎭" };
+  var AGENTS = ["pickle", "muse"];
   var HEADER_RE = /^\[자동 회의\s*(\d+)\s*\/\s*(\d+)\]\s*주제\s*:\s*/;
 
   function h(tag, className, text) {

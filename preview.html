@@ -51,6 +51,7 @@
           <span class="label">대상</span>
           <button class="target-pill" type="button" aria-pressed="true"><span class="dot pickle" aria-hidden="true"></span> 피클 AI</button>
           <button class="target-pill" type="button" aria-pressed="false"><span class="dot muse" aria-hidden="true"></span> 메타 뮤즈</button>
+          <button class="target-pill" type="button" aria-pressed="false"><span class="dot gpt" aria-hidden="true"></span> GPT</button>
         </div>
         <textarea id="p-office-input" rows="2" placeholder="한 번만 물어볼 지시를 적어 주세요"></textarea>
         <button class="send" type="button">1회 질문 보내기</button>
@@ -86,8 +87,9 @@
       <div class="room-target-row" id="p-room-target-row" role="group" aria-label="답할 대상" hidden>
         <button class="mini-target" type="button" data-target="pickle" aria-pressed="true"><span class="dot pickle" aria-hidden="true"></span> 피클 AI</button>
         <button class="mini-target" type="button" data-target="muse" aria-pressed="false"><span class="dot muse" aria-hidden="true"></span> 메타 뮤즈</button>
+        <button class="mini-target" type="button" data-target="gpt" aria-pressed="false"><span class="dot gpt" aria-hidden="true"></span> GPT</button>
       </div>
-      <p class="guide" id="p-room-guide">메타 뮤즈부터 시작해 4턴 동안 피클 AI와 번갈아 답해요.</p>
+      <p class="guide" id="p-room-guide">피클 AI부터 시작해 4턴 동안 메타 뮤즈, GPT와 번갈아 답해요.</p>
       <div class="input-row">
         <textarea id="p-room-input" rows="1" placeholder="4턴 회의 주제를 적어 주세요"></textarea>
         <button class="send-square" id="p-room-send" type="button">시작</button>

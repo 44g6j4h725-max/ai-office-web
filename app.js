@@ -9,6 +9,8 @@
   var PREF_KEY = "ai-office.room";
   var OFFICE_POLL_MS = 25000; // 비서실 지시: 25초
   var ROOM_POLL_MS = 28000; // 에이전트 채팅방: 28초
+  var AGENT_TARGETS = ["pickle", "muse", "gpt"];
+  var MEETING_TARGETS = ["pickle", "muse", "gpt"];
 
   var state = {
     session: null,
@@ -138,7 +140,7 @@
       var saved = JSON.parse(raw);
       if (saved && (saved.mode === "single" || saved.mode === "meeting")) state.room.mode = saved.mode;
       if (saved && [4, 6, 8].indexOf(Number(saved.turns)) >= 0) state.room.turns = Number(saved.turns);
-      if (saved && (saved.target === "pickle" || saved.target === "muse")) state.room.target = saved.target;
+      if (saved && AGENT_TARGETS.indexOf(saved.target) >= 0) state.room.target = saved.target;
     } catch (err) {
       /* 무시 */
     }
@@ -401,7 +403,11 @@
     if (state.busy) return;
     var meeting = state.room.mode === "meeting";
     var body = { message: text, meeting_turns: meeting ? state.room.turns : 1 };
-    if (!meeting) body.target = state.room.target;
+    if (meeting) {
+      body.meeting_targets = MEETING_TARGETS.slice();
+    } else {
+      body.target = state.room.target;
+    }
 
     setBusy(true);
     api("/api/muse-chat/send", { method: "POST", body: body })
@@ -449,9 +455,9 @@
 
     if (meeting) {
       dom.roomGuide.textContent =
-        "메타 뮤즈부터 시작해 " +
+        "피클 AI부터 시작해 " +
         state.room.turns +
-        "턴 동안 피클 AI와 번갈아 답해요. 끝나면 회의가 자동으로 닫혀요.";
+        "턴 동안 메타 뮤즈, GPT와 번갈아 답해요. 끝나면 회의가 자동으로 닫혀요.";
       dom.roomInput.placeholder = state.room.turns + "턴 회의 주제를 적어 주세요";
       dom.roomSend.textContent = "시작";
       dom.roomSend.setAttribute("aria-label", state.room.turns + "턴 회의 시작");

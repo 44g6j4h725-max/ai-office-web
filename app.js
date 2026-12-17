@@ -9,8 +9,8 @@
   var PREF_KEY = "ai-office.room";
   var OFFICE_POLL_MS = 25000; // 비서실 지시: 25초
   var ROOM_POLL_MS = 28000; // 에이전트 채팅방: 28초
-  var AGENT_TARGETS = ["pickle", "muse", "gpt"];
-  var MEETING_TARGETS = ["pickle", "muse", "gpt"];
+  var AGENT_TARGETS = ["pickle", "muse"];
+  var MEETING_TARGETS = ["pickle", "muse"];
 
   var state = {
     session: null,
@@ -457,7 +457,7 @@
       dom.roomGuide.textContent =
         "피클 AI부터 시작해 " +
         state.room.turns +
-        "턴 동안 메타 뮤즈, GPT와 번갈아 답해요. 끝나면 회의가 자동으로 닫혀요.";
+        "턴 동안 피클 AI와 메타 뮤즈가 번갈아 답해요. 끝나면 회의가 자동으로 닫혀요.";
       dom.roomInput.placeholder = state.room.turns + "턴 회의 주제를 적어 주세요";
       dom.roomSend.textContent = "시작";
       dom.roomSend.setAttribute("aria-label", state.room.turns + "턴 회의 시작");

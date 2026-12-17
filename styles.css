@@ -8,6 +8,9 @@
   --muse: #8f7ae0;
   --muse-bg: #efebff;
   --muse-line: #ded5ff;
+  --gpt: #4a90d9;
+  --gpt-bg: #e8f2fc;
+  --gpt-line: #cfe3f7;
   --bg: #f4f5f7;
   --card: #ffffff;
   --line: #e5e8ec;
@@ -101,6 +104,7 @@ button { cursor: pointer; }
 .dot.me { background: var(--kakao); border: 1px solid var(--kakao-line); }
 .dot.pickle { background: var(--pickle); }
 .dot.muse { background: var(--muse); }
+.dot.gpt { background: var(--gpt); }
 
 /* ---------- 상단 ---------- */
 .topbar {
@@ -164,7 +168,7 @@ button { cursor: pointer; }
   background: #fff; border: 1px solid var(--line); border-radius: 14px;
   padding: 10px; margin-bottom: 12px;
 }
-.compose .row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.compose .row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
 .compose .row > .label { font-size: 12px; color: var(--muted); font-weight: 700; flex: 0 0 auto; }
 .target-pill {
   border: 1px solid var(--line); background: #fff; color: #4b5563;
@@ -199,6 +203,7 @@ textarea:focus { outline: 2px solid #191b20; outline-offset: 1px; background: #f
 .chip.me { background: var(--kakao); color: #3a3000; }
 .chip.pickle { background: var(--pickle-bg); color: #0f6d55; }
 .chip.muse { background: var(--muse-bg); color: #5340a3; }
+.chip.gpt { background: var(--gpt-bg); color: #245f94; }
 .card-head .time { margin-left: auto; font-size: 11px; color: var(--faint); }
 .q { white-space: pre-wrap; overflow-wrap: anywhere; }
 .a {
@@ -218,6 +223,7 @@ textarea:focus { outline: 2px solid #191b20; outline-offset: 1px; background: #f
 }
 .avatar.pickle { background: var(--pickle); color: #053b2d; }
 .avatar.muse { background: var(--muse); color: #fff; }
+.avatar.gpt { background: var(--gpt); color: #fff; }
 .msg-body { min-width: 0; max-width: calc(100% - 42px); display: flex; flex-direction: column; gap: 3px; }
 .msg.me .msg-body { align-items: flex-end; max-width: 82%; }
 .name-row { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); font-weight: 700; }
@@ -229,6 +235,7 @@ textarea:focus { outline: 2px solid #191b20; outline-offset: 1px; background: #f
 .msg.me .bubble { background: var(--kakao); border: 1px solid var(--kakao-line); border-top-right-radius: 4px; }
 .msg.pickle .bubble { background: var(--pickle-bg); border: 1px solid var(--pickle-line); border-top-left-radius: 4px; }
 .msg.muse .bubble { background: var(--muse-bg); border: 1px solid var(--muse-line); border-top-left-radius: 4px; }
+.msg.gpt .bubble { background: var(--gpt-bg); border: 1px solid var(--gpt-line); border-top-left-radius: 4px; }
 .meta-row { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--faint); }
 .meta-row .chip { font-size: 10px; padding: 1px 6px; }
 .bubble.typing { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 13px; }

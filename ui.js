@@ -2,8 +2,9 @@
 (function (global) {
   "use strict";
 
-  var LABELS = { pickle: "피클 AI", muse: "메타 뮤즈" };
-  var AVATARS = { pickle: "🥒", muse: "🎭" };
+  var LABELS = { pickle: "피클 AI", muse: "메타 뮤즈", gpt: "GPT" };
+  var AVATARS = { pickle: "🥒", muse: "🎭", gpt: "🤖" };
+  var AGENTS = ["pickle", "muse", "gpt"];
   var HEADER_RE = /^\[자동 회의\s*(\d+)\s*\/\s*(\d+)\]\s*주제\s*:\s*/;
 
   function h(tag, className, text) {
@@ -20,13 +21,15 @@
   function speakerOf(item) {
     if (item.speaker) return item.speaker;
     if (item.source === "web") return "me";
-    if (item.source === "pickle") return "pickle";
+    if (AGENTS.indexOf(item.source) >= 0) return item.source;
     return "muse";
   }
 
   function targetOf(item) {
-    if (item.target === "pickle" || item.target === "muse") return item.target;
-    return item.source === "pickle" ? "muse" : "pickle";
+    if (AGENTS.indexOf(item.target) >= 0) return item.target;
+    if (AGENTS.indexOf(item.speaker) >= 0) return item.speaker;
+    if (AGENTS.indexOf(item.source) >= 0) return item.source;
+    return "pickle";
   }
 
   /** "[자동 회의 2/4] 주제: xxx" 머리말을 떼고 주제 원문만 돌려준다. */
@@ -256,6 +259,7 @@
   global.OfficeUI = {
     LABELS: LABELS,
     AVATARS: AVATARS,
+    AGENTS: AGENTS,
     h: h,
     labelFor: labelFor,
     speakerOf: speakerOf,

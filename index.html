@@ -14,7 +14,7 @@
 <section id="login-view" class="login" hidden>
   <div class="login-logo" aria-hidden="true">🏢</div>
   <h1>AI 비서실</h1>
-  <p class="sub">피클 AI · 메타 뮤즈와 이야기하는 곳</p>
+  <p class="sub">피클 AI · 메타 뮤즈 · GPT와 이야기하는 곳</p>
 
   <div class="login-card">
     <div id="gsi-button"></div>
@@ -30,6 +30,7 @@
       <li><span class="dot me" aria-hidden="true"></span> 나 — 오른쪽 노란 말풍선</li>
       <li><span class="dot pickle" aria-hidden="true"></span> 피클 AI — 왼쪽 민트 말풍선</li>
       <li><span class="dot muse" aria-hidden="true"></span> 메타 뮤즈 — 왼쪽 연보라 말풍선</li>
+      <li><span class="dot gpt" aria-hidden="true"></span> GPT — 왼쪽 하늘 말풍선</li>
     </ul>
   </div>
   <p class="login-hint" style="text-align:center">로그인 정보는 이 탭을 닫으면 사라집니다(sessionStorage).</p>
@@ -69,6 +70,9 @@
           </button>
           <button class="target-pill" type="button" data-target="muse" aria-pressed="false">
             <span class="dot muse" aria-hidden="true"></span> 메타 뮤즈
+          </button>
+          <button class="target-pill" type="button" data-target="gpt" aria-pressed="false">
+            <span class="dot gpt" aria-hidden="true"></span> GPT
           </button>
         </div>
         <label class="sr-only" for="office-input">한 번 질문할 내용</label>
@@ -113,6 +117,9 @@
         </button>
         <button class="mini-target" type="button" data-target="muse" aria-pressed="false">
           <span class="dot muse" aria-hidden="true"></span> 메타 뮤즈
+        </button>
+        <button class="mini-target" type="button" data-target="gpt" aria-pressed="false">
+          <span class="dot gpt" aria-hidden="true"></span> GPT
         </button>
       </div>
 
